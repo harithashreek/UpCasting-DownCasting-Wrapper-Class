@@ -1,19 +1,22 @@
-class Employee{
-void work(){
-System.out.println("Employee is working");
+class Employee {
+    String name = "Haritha";
+    int salary = 45000;
 }
+
+class Manager extends Employee {
+    String name = "Priya";
+
+    void display() {
+        System.out.println("Child name: " + name);
+        System.out.println("Parent name: " + super.name);
+        System.out.println("Salary: " + super.salary);
+    }
 }
-class Manager extends Employee{
-void manage(){
-System.out.println("Manager is managing the team");
-}
-}
-class Main{
-public static void main(String[] args){
-Employee e = new Manager();
-Manager m =(Manager) e;
-m.manage();
-m.work();
-}
+
+class Main {
+    public static void main(String[] args) {
+        Manager m = new Manager();
+        m.display();
+    }
 }
 
